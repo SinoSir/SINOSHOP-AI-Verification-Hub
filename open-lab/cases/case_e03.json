@@ -1,0 +1,12 @@
+{
+  "seq": [
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.8
+  ],
+  "direction": "up",
+  "case_id": "OPENLAB-E03",
+  "open_class": "A"
+}

@@ -1,0 +1,22 @@
+{
+  "required": [
+    "case_id",
+    "open_class",
+    "values"
+  ],
+  "types": {
+    "case_id": "str",
+    "open_class": "str",
+    "values": "list"
+  },
+  "record": {
+    "case_id": "OPENLAB-E11",
+    "open_class": "A",
+    "values": [
+      0.1,
+      0.2
+    ]
+  },
+  "case_id": "OPENLAB-E11",
+  "open_class": "A"
+}

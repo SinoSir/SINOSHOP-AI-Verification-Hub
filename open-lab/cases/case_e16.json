@@ -1,0 +1,10 @@
+{
+  "weights": [
+    0.2,
+    0.3,
+    0.5
+  ],
+  "tol": 0.01,
+  "case_id": "OPENLAB-E16",
+  "open_class": "A"
+}

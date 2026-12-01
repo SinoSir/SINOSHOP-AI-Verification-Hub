@@ -36,6 +36,11 @@ This project supports research, competition demonstration and collaborative veri
 ## Sandbox Version
 Current supported sandbox: **SV-001**
 
+## Open Lab — free digital twin exercises
+- 🧪 [open-lab/README.md](open-lab/README.md) — 32 runnable assertion exercises (first batch of the 512-item open programme). Clone, run locally, submit an improvement PR; accepted work receives UFIC timestamp attestation and public credit.
+- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — bilingual public announcement.
+- ⚠️ **Boundary: teaching drills and logic verification only. No engineering warranty. Do not apply results to real-world design.**
+
 ## Links
 - 🆔 Standards Library: [docs/standards/README.md](docs/standards/README.md) — UFIC / interoperability manifesto
 - 📖 Quick Start: [docs/QuickStart.md](docs/QuickStart.md)

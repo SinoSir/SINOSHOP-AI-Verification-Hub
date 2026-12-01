@@ -1,0 +1,12 @@
+{
+  "values": [
+    0.1,
+    0.5,
+    0.6,
+    0.9
+  ],
+  "threshold": 0.5,
+  "expected": 2,
+  "case_id": "OPENLAB-E28",
+  "open_class": "A"
+}

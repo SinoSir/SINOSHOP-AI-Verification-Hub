@@ -1,0 +1,11 @@
+{
+  "a": 1.0,
+  "terms": [
+    0.3,
+    0.3,
+    0.4
+  ],
+  "tol": 0.01,
+  "case_id": "OPENLAB-E06",
+  "open_class": "A"
+}

@@ -1,0 +1,6 @@
+{
+  "payload": "open-lab|e09|normalized|v1",
+  "expected": "b991eca5c1ce0ecb61dbf3d93c160419278fc66fe78af8db58f6f2a0738b82bc",
+  "case_id": "OPENLAB-E09",
+  "open_class": "A"
+}

@@ -1,0 +1,297 @@
+{
+  "name": "SINOSHOP Open Lab — first public exercise batch",
+  "batch_size": 32,
+  "long_term_target": 512,
+  "open_class": "A",
+  "boundary": "Educational logic verification only. Not an engineering design basis. No safety warranty.",
+  "exercises": [
+    {
+      "id": "E01",
+      "title": "Finite and bounded normalized values",
+      "kind": "finite",
+      "script": "assertions/e01_finite-and-bounded-normalized-values.py",
+      "case": "cases/case_e01.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E02",
+      "title": "Value inside inclusive band",
+      "kind": "range",
+      "script": "assertions/e02_value-inside-inclusive-band.py",
+      "case": "cases/case_e02.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E03",
+      "title": "Non-decreasing sequence",
+      "kind": "monotone",
+      "script": "assertions/e03_non-decreasing-sequence.py",
+      "case": "cases/case_e03.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E04",
+      "title": "Non-increasing sequence",
+      "kind": "monotone",
+      "script": "assertions/e04_non-increasing-sequence.py",
+      "case": "cases/case_e04.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E05",
+      "title": "Sequence symmetry within tolerance",
+      "kind": "symmetry",
+      "script": "assertions/e05_sequence-symmetry-within-tolerance.py",
+      "case": "cases/case_e05.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E06",
+      "title": "Additive residual within tolerance",
+      "kind": "residual",
+      "script": "assertions/e06_additive-residual-within-tolerance.py",
+      "case": "cases/case_e06.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E07",
+      "title": "Measured value inside target band",
+      "kind": "band",
+      "script": "assertions/e07_measured-value-inside-target-band.py",
+      "case": "cases/case_e07.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E08",
+      "title": "Refinement error decay ratio",
+      "kind": "convergence",
+      "script": "assertions/e08_refinement-error-decay-ratio.py",
+      "case": "cases/case_e08.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E09",
+      "title": "Canonical payload checksum",
+      "kind": "checksum",
+      "script": "assertions/e09_canonical-payload-checksum.py",
+      "case": "cases/case_e09.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E10",
+      "title": "Well-formed functional identity code",
+      "kind": "ufic",
+      "script": "assertions/e10_well-formed-functional-identity-code.py",
+      "case": "cases/case_e10.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E11",
+      "title": "Case schema completeness",
+      "kind": "schema",
+      "script": "assertions/e11_case-schema-completeness.py",
+      "case": "cases/case_e11.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E12",
+      "title": "Deterministic sample regeneration",
+      "kind": "determinism",
+      "script": "assertions/e12_deterministic-sample-regeneration.py",
+      "case": "cases/case_e12.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E13",
+      "title": "Bounded spread of normalized values",
+      "kind": "variance",
+      "script": "assertions/e13_bounded-spread-of-normalized-values.py",
+      "case": "cases/case_e13.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E14",
+      "title": "Sign agreement between two series",
+      "kind": "signs",
+      "script": "assertions/e14_sign-agreement-between-two-series.py",
+      "case": "cases/case_e14.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E15",
+      "title": "Expected zero-crossing count",
+      "kind": "crossing",
+      "script": "assertions/e15_expected-zero-crossing-count.py",
+      "case": "cases/case_e15.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E16",
+      "title": "Normalized weights sum to unity",
+      "kind": "weights",
+      "script": "assertions/e16_normalized-weights-sum-to-unity.py",
+      "case": "cases/case_e16.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E17",
+      "title": "Minimum pairwise separation",
+      "kind": "distance",
+      "script": "assertions/e17_minimum-pairwise-separation.py",
+      "case": "cases/case_e17.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E18",
+      "title": "All indices inside sequence bounds",
+      "kind": "indices",
+      "script": "assertions/e18_all-indices-inside-sequence-bounds.py",
+      "case": "cases/case_e18.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E19",
+      "title": "Mean not below median for right-skewed sample",
+      "kind": "skew",
+      "script": "assertions/e19_mean-not-below-median-for-right-skewed-sample.py",
+      "case": "cases/case_e19.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E20",
+      "title": "Positive co-movement of two series",
+      "kind": "correlation",
+      "script": "assertions/e20_positive-co-movement-of-two-series.py",
+      "case": "cases/case_e20.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E21",
+      "title": "Identifier uniqueness",
+      "kind": "unique",
+      "script": "assertions/e21_identifier-uniqueness.py",
+      "case": "cases/case_e21.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E22",
+      "title": "Shared identifier prefix",
+      "kind": "prefix",
+      "script": "assertions/e22_shared-identifier-prefix.py",
+      "case": "cases/case_e22.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E23",
+      "title": "Error values decrease over refinement",
+      "kind": "decay",
+      "script": "assertions/e23_error-values-decrease-over-refinement.py",
+      "case": "cases/case_e23.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E24",
+      "title": "Checksum prefix matches record",
+      "kind": "hashprefix",
+      "script": "assertions/e24_checksum-prefix-matches-record.py",
+      "case": "cases/case_e24.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E25",
+      "title": "Functional identity check digit",
+      "kind": "uficdigit",
+      "script": "assertions/e25_functional-identity-check-digit.py",
+      "case": "cases/case_e25.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E26",
+      "title": "Canonical serialization is stable",
+      "kind": "canonical",
+      "script": "assertions/e26_canonical-serialization-is-stable.py",
+      "case": "cases/case_e26.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E27",
+      "title": "Midpoint lies between endpoints",
+      "kind": "interpolate",
+      "script": "assertions/e27_midpoint-lies-between-endpoints.py",
+      "case": "cases/case_e27.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E28",
+      "title": "Count of values above threshold",
+      "kind": "threshold",
+      "script": "assertions/e28_count-of-values-above-threshold.py",
+      "case": "cases/case_e28.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E29",
+      "title": "All energy-like values are non-negative",
+      "kind": "nonnegative",
+      "script": "assertions/e29_all-energy-like-values-are-non-negative.py",
+      "case": "cases/case_e29.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E30",
+      "title": "Relative deviation within tolerance",
+      "kind": "relative",
+      "script": "assertions/e30_relative-deviation-within-tolerance.py",
+      "case": "cases/case_e30.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E31",
+      "title": "Case labels contain no unit tokens",
+      "kind": "labels",
+      "script": "assertions/e31_case-labels-contain-no-unit-tokens.py",
+      "case": "cases/case_e31.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    },
+    {
+      "id": "E32",
+      "title": "Provenance fields are complete",
+      "kind": "provenance",
+      "script": "assertions/e32_provenance-fields-are-complete.py",
+      "case": "cases/case_e32.json",
+      "open_class": "A",
+      "boundary": "teaching-and-logic-verification-only"
+    }
+  ]
+}
