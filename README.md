@@ -38,7 +38,7 @@ Current supported sandbox: **SV-001**
 
 ## Open Lab — free digital twin exercises
 - 🧪 [open-lab/README.md](open-lab/README.md) — 32 runnable assertion exercises (first batch of the 512-item open programme). Clone, run locally, submit an improvement PR; accepted work receives UFIC timestamp attestation and public credit.
-- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — bilingual public announcement.
+- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — "Open Engineering Simulation Assertions | A Free Digital Twin Sandbox for Global Engineers" / 开放工程仿真断言｜面向全球工程师的数字孪生免费练兵场 — bilingual public announcement.
 - ⚠️ **Boundary: teaching drills and logic verification only. No engineering warranty. Do not apply results to real-world design.**
 
 ## Links

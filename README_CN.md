@@ -46,7 +46,7 @@ SINOSHOP 是面向极端海洋浮式基础设施的开源仿真核验沙盒。
 
 ## 开放练习场 — 免费数字孪生教材
 - 🧪 [open-lab/README_CN.md](open-lab/README_CN.md) — 首批 32 个可运行断言练习（512 项长期开放计划的起点）。Clone 后本地核验，欢迎提交优化 PR；通过审核的贡献获得 UFIC 时间戳存证与公开署名。
-- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — 中英双语对外公告。
+- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — 《开放工程仿真断言｜面向全球工程师的数字孪生免费练兵场 / Open Engineering Simulation Assertions | A Free Digital Twin Sandbox for Global Engineers》中英双语对外公告。
 - ⚠️ **边界：仅用于教学演练与逻辑校验，不提供工程担保。请勿将结果直接用于真实工程设计。**
 
 ## 贡献流程
