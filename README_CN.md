@@ -1,3 +1,5 @@
+[ English ](README.md)
+
 
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/SinoSir/SINOSHOP-AI-Verification-Hub/verify.yml?branch=main&label=CI-Verify)]
 

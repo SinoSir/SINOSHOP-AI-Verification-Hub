@@ -23,6 +23,9 @@ The core innovation is **A/B/C tiered asset management**:
 
 This project supports research, competition demonstration and collaborative verification of submerged floating tunnel, zero-pile suspended breakwater module, wave energy and offshore green energy infrastructure.
 
+[ 中文版 / Chinese ](README_CN.md) | [ English ](README.md)
+
+
 ## Core Components
 - `verify_submission.py`: Entry validator for metadata, file hash and tier rule enforcement
 - `metadata.yaml`: Standard metadata template for every asset package
