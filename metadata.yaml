@@ -28,7 +28,7 @@ license: Apache-2.0
 # 脱敏说明
 de-identification_note: 无敏感内容，全部参数为公开教学样例
 # 资产文件SHA256哈希（本地计算，用于存证）
-asset_sha256: e2a888b4552559333b1ab0af4964689da65bf06ab7d252c7eec6f998f764023a
+asset_sha256: 085cd95a7214a4dafd265472e11d02cb11505167f8e078125ff5653a25988166
 # 工况边界说明
 boundary_condition: 适用于圆柱型浮体，流速0.5~2.5m/s（教学样例值，未经本地实测 [Pending Verification]），仅用于算法校验，不作为工程直接依据
 # 引用来源：文献、标准、试验出处，保证可追溯
