@@ -90,4 +90,4 @@ All community submissions pass automated security auditing before merging, so th
 - Verification entry: `../verify_submission.py`
 - Contribution rules: `../CONTRIBUTING.md`
 - Public announcement: `ANNOUNCEMENT.md`
-- Academy page: https://sinoshop-open.github.io/webpage/academy/
+- Academy page: https://open.sinoshop.org/academy/

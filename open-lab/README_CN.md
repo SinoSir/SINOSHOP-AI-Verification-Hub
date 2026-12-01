@@ -90,4 +90,4 @@ python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01.js
 - 核验入口：`../verify_submission.py`
 - 贡献规则：`../CONTRIBUTING.md`
 - 对外公告：`ANNOUNCEMENT.md`
-- 学堂页面：https://sinoshop-open.github.io/webpage/academy/
+- 学堂页面：https://open.sinoshop.org/academy/

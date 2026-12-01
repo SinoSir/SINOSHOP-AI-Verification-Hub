@@ -27,7 +27,7 @@ SINOSHOP 善乐生 AI 开放学堂，正式开放脱敏仿真断言沙盒，作�
 以开源共建的方式，一起探索碳硅共生、人海和谐的海洋家园。
 
 👉 仓库入口：SinoSir/SINOSHOP-AI-Verification-Hub/open-lab
-👉 学堂官网：[https://sinoshop-open.github.io/webpage/academy/](https://sinoshop-open.github.io/webpage/academy/)
+👉 学堂官网：[https://open.sinoshop.org/academy/](https://open.sinoshop.org/academy/)
 
 ---
 
