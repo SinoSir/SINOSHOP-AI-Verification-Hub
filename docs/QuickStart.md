@@ -12,8 +12,8 @@ pip install pyyaml
 
 ## 1. 仓库克隆
 ```bash
-git clone https://github.com/REPLACE_OWNER/REPLACE_REPO.git
-cd REPLACE_REPO
+git clone https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub.git
+cd SINOSHOP-AI-Verification-Hub
 ```
 
 ## 2. 准备一份资产包

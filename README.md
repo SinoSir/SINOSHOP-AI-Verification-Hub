@@ -1,4 +1,4 @@
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/REPLACE_OWNER/REPLACE_REPO/verify.yml?branch=main&label=CI-Verify)]
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/SinoSir/SINOSHOP-AI-Verification-Hub/verify.yml?branch=main&label=CI-Verify)]
 
 
 

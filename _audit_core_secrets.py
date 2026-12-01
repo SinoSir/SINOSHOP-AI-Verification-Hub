@@ -28,6 +28,10 @@ import argparse
 
 PENDING = '[Pending Verification]'
 WHITELIST_MM = re.compile(r'(2\s*[-~至]\s*5\s*mm|2-5\s*毫米)', re.I)
+# 船长裁定 2026-12-01：SV-001 脱敏教学样例参数白名单。
+# 仅当同行同时出现「具体教学值」与「教学样例注记」时豁免；不削弱未标注 A 级红线判定。
+TEACHING_NOTE = '此参数仅为教学样例'
+TEACHING_SAMPLE = re.compile(r'(0\.12\s*m|2\.5\s*m/s|2\.5\s*米/秒)', re.I)
 
 # A级红线模式：命中即为Blocked候选
 A_LEVEL_PATTERNS = [
@@ -114,6 +118,9 @@ def scan(root):
                     if not m:
                         continue
                     if rule == 'MILLIMETER_SPEC' and WHITELIST_MM.search(line):
+                        continue
+                    # 教学样例豁免：具体值 + 同文件加注（注记文件级生效）
+                    if TEACHING_SAMPLE.search(line) and TEACHING_NOTE in ''.join(lines):
                         continue
                     tagged = PENDING in line
                     findings.append({

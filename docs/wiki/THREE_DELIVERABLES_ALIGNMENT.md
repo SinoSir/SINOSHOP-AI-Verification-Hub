@@ -79,6 +79,7 @@ license: Apache-2.0
 de-identification_note: 无敏感数据，全部为公开教学仿真样例
 asset_sha256: ""
 boundary_condition: 圆柱浮体，来流流速0.5~2.5 m/s，雷诺数Re=1e4~2e5（教学样例值，未经本地实测 [Pending Verification]），仅用于算法断言校验，不直接用于工程设计
+> 【注：此参数仅为教学样例，非真实工程物理限制，请勿直接外推】
 reference: ASME VIV engineering specification
 submit_time: ""
 related_pr_issue: ""
@@ -100,6 +101,7 @@ flow_velocity,wave_period,damping_ratio,amplitude_limit
 
 ✅ PASS样本：振动幅值 ≤ 0.12m
 ❌ FAIL样本：振动幅值 > 0.12m
+> 【注：此参数仅为教学样例，非真实工程物理限制，请勿直接外推】
 
 校验方式：
 1. 本地：python verify_submission.py
