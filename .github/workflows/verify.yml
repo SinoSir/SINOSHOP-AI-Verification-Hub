@@ -26,5 +26,8 @@ jobs:
       - name: A-level core-secrets audit (BLOCK on red line)
         run: python _audit_core_secrets.py
 
+      - name: UFIC validator unit tests (7 cases)
+        run: python tests/test_ufic.py
+
       - name: Run SINOSHOP submission verify script
         run: python verify_submission.py

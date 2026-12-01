@@ -3,17 +3,47 @@
 """
 SINOSHOP verify_submission.py
 资产提交核验入口脚本
-校验：metadata.yaml完整性、A类明文拦截、SHA256哈希、必填字段检查
+校验：metadata.yaml完整性、A类明文拦截、SHA256哈希、必填字段检查、UFIC 格式与校验位
 Exit code:
 0 = PASS
 1 = FAIL
-2 = BLOCKED (A类明文禁止上传)
+2 = BLOCKED (A类明文禁止上传 / 非法 UFIC)
+
+UFIC format: [System-Code]-[Component-Class]-[Functional-Tier]-[Physical-Size]-[Serial-No]-[Check-Digit]
+Check digit: uppercase letter derived from the sum of alphanumeric values of the first five fields mod 26.
 """
 import yaml
 import hashlib
 import os
+import re
 import sys
 import glob
+
+# System code preserves the canonical mixed-case brand form (e.g. SinoSFT);
+# remaining fields are uppercase. Check digit is always uppercase.
+UFIC_RE = re.compile(
+    r'^[A-Za-z][A-Za-z0-9]*-[A-Z][A-Z0-9]*-[A-Z][A-Z0-9]*-[A-Z0-9]+-\d{5}-[A-Z]$'
+)
+
+
+def ufic_check_digit(prefix: str) -> str:
+    """Deterministic check digit: sum of ord(char) over the first five fields, mod 26."""
+    total = sum(ord(c) for c in prefix if c.isalnum())
+    return chr(ord('A') + total % 26)
+
+
+def verify_ufic(code: str):
+    """Return (ok, reason). Structural and check-digit validation only; no engineering claim."""
+    if not isinstance(code, str) or not code.strip():
+        return False, 'missing UFIC'
+    code = code.strip()
+    if not UFIC_RE.match(code):
+        return False, 'malformed UFIC (format/charset/field length)'
+    prefix, given = code.rsplit('-', 1)
+    expected = ufic_check_digit(prefix)
+    if given != expected:
+        return False, f'check digit mismatch (expected {expected})'
+    return True, 'valid'
 
 
 def compute_sha256(file_path: str) -> str:
@@ -33,6 +63,27 @@ def load_metadata(yaml_path: str = "metadata.yaml"):
 
 
 def main():
+    # UFIC 接口校验钩子：第三方提交必须携带合法 UFIC；内部受控 SKIP 仅用于平台内部构件。
+    # 由 --ufic 显式触发，避免影响既有 metadata 全仓扫描路径。
+    if '--ufic' in sys.argv:
+        idx = sys.argv.index('--ufic')
+        code = sys.argv[idx + 1] if len(sys.argv) > idx + 1 else ''
+        third_party = '--third-party' in sys.argv
+        skip = '--skip' in sys.argv
+        if skip and third_party:
+            print('[FAIL] SKIP is not permitted for third-party devices')
+            sys.exit(1)
+        if skip:
+            print('[SKIP] platform-internal controlled case; UFIC validation waived by explicit flag')
+            sys.exit(0)
+        ok, reason = verify_ufic(code)
+        if not ok:
+            print(f'[FAIL] {reason}: {code}')
+            sys.exit(1)
+        expected = ufic_check_digit(code.rsplit('-', 1)[0])
+        print(f'[PASS] UFIC valid: {code} (check digit {expected})')
+        sys.exit(0)
+
     # 批量模式：扫描所有子目录 metadata.yaml（兼容 CI 全仓校验）
     metas = sorted(glob.glob("metadata.yaml") + glob.glob("*/metadata.yaml") + glob.glob("*/*/metadata.yaml"))
     if not metas:

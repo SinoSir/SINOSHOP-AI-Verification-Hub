@@ -33,6 +33,12 @@ WHITELIST_MM = re.compile(r'(2\s*[-~至]\s*5\s*mm|2-5\s*毫米)', re.I)
 TEACHING_NOTE = '此参数仅为教学样例'
 TEACHING_SAMPLE = re.compile(r'(0\.12\s*m|2\.5\s*m/s|2\.5\s*米/秒)', re.I)
 
+# UFIC 伪造拦截：识别形似 UFIC 但格式非法/校验位错误的字符串。
+# 仅在非规范文档（非 UFIC 标准/总览/宣言）中拦截；规范文档本身含示意示例，
+# 其校验位由 verify_submission.py 唯一裁定，不在此处重复判定。
+UFIC_LIKE = re.compile(r'\b[A-Za-z][A-Za-z0-9]*-[A-Z][A-Z0-9]*-[A-Z][A-Z0-9]*-[A-Z0-9]+-\d{4,6}-[A-Z0-9]?\b')
+UFIC_DOCS = {'UFIC_Spec.md', 'UFIC_SUMMARY.md', 'Interoperability_Manifesto.md',
+             'README.md', 'Glossary.md'}
 # 内部称谓拦截：公开发布物中禁止出现内部视角词汇。
 # 任何 PR 触碰以下词汇，CI 直接 FAIL 并输出命中位置。
 INTERNAL_TERMS = re.compile(
@@ -50,6 +56,8 @@ A_LEVEL_PATTERNS = [
 TEXT_EXT = {'.md', '.txt', '.yaml', '.yml', '.py', '.json', '.csv', '.sh', '.html'}
 SKIP_DIRS = {'.git', '__pycache__'}
 SKIP_FILES = {'_audit_core_secrets.py', 'Glossary.md'}
+# 测试目录故意包含非法样例以验证鉴别力，不纳入伪造拦截（否则鉴别力测试自身会阻断 CI）
+UFIC_SKIP_DIRS = SKIP_DIRS | {'tests'}
 
 
 # ---------------------------------------------------------------------------
@@ -125,6 +133,35 @@ def internal_term_scan(root):
     return hits
 
 
+def ufic_forgery_scan(root):
+    """Scan for malformed / tampered UFIC-like strings outside specification documents."""
+    hits = []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        from verify_submission import verify_ufic
+    except ImportError:
+        return hits
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in UFIC_SKIP_DIRS]
+        for fn in filenames:
+            if fn in UFIC_DOCS or fn in SKIP_FILES:
+                continue
+            if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
+                continue
+            full = os.path.join(dirpath, fn)
+            try:
+                with open(full, encoding='utf-8') as f:
+                    lines = f.readlines()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for i, line in enumerate(lines, 1):
+                for token in UFIC_LIKE.findall(line):
+                    ok, reason = verify_ufic(token)
+                    if not ok:
+                        hits.append(f'[UFIC-FORGERY] {os.path.relpath(full, root)}:{i} -> {token} ({reason})')
+    return hits
+
+
 def scan(root):
     findings = []
     for dirpath, dirnames, filenames in os.walk(root):
@@ -176,11 +213,13 @@ def main():
     rel_errors = release_checks(args.path)
     placeholders = placeholder_scan(args.path)
     internal_terms = internal_term_scan(args.path)
+    ufic_forgeries = ufic_forgery_scan(args.path)
 
     if args.json:
         print(json.dumps({'findings': findings, 'blocked': len(blocked),
                           'tagged': len(tagged),
-                          'internal_terms': internal_terms}, ensure_ascii=False, indent=2))
+                          'internal_terms': internal_terms,
+                          'ufic_forgeries': ufic_forgeries}, ensure_ascii=False, indent=2))
     else:
         for f in blocked:
             print(f"[BLOCKED] {f['rule']} {f['file']}:{f['line']} -> {f['match']}")
@@ -192,15 +231,17 @@ def main():
             print(h)
         for h in internal_terms:
             print(h)
+        for h in ufic_forgeries:
+            print(h)
         if not findings:
             print('[PASS] no A-level red-line parameters detected')
-        if not rel_errors and not placeholders and not internal_terms:
+        if not rel_errors and not placeholders and not internal_terms and not ufic_forgeries:
             print('[PASS] release checks: required docs present, slogans present, '
-                  'no placeholder/secret/internal-term risk')
+                  'no placeholder/secret/internal-term/forged-UFIC risk')
 
     if blocked:
         sys.exit(2)
-    if tagged or rel_errors or placeholders or internal_terms:
+    if tagged or rel_errors or placeholders or internal_terms or ufic_forgeries:
         sys.exit(1)
     sys.exit(0)
 

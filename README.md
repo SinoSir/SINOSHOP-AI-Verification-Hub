@@ -10,6 +10,8 @@
 Offshore Full-Element Calibration & Hash Attestation Sandbox
 > Focus on SinoSFT Submerged Floating Tunnel & SinoPORT Floating Harbour Engineering
 
+> **UFIC — Universal Functional Identity Code**: One physical object, one unique code. Open physical-digital ID standard for interoperable offshore marine-habitat modules, binding metadata, performance evidence and cryptographic hashes. [Specification](docs/standards/UFIC_Spec.md) · [Summary](docs/standards/UFIC_SUMMARY.md)
+
 ## Overview
 SINOSHOP is an open-source verification sandbox for extreme marine floating infrastructure.
 We provide a standardized, auditable framework for offshore simulation datasets, assertion scripts, working-condition validation and SHA‑256 hash attestation.
@@ -32,6 +34,7 @@ This project supports research, competition demonstration and collaborative veri
 Current supported sandbox: **SV-001**
 
 ## Links
+- 🆔 Standards Library: [docs/standards/README.md](docs/standards/README.md) — UFIC / interoperability manifesto
 - 📖 Quick Start: [docs/QuickStart.md](docs/QuickStart.md)
 - 📝 Contribution Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - 🛡️ Security Policy: [SECURITY.md](SECURITY.md)
