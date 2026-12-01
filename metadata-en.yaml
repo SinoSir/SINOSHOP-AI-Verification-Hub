@@ -1,0 +1,65 @@
+## 版本2：英文注释版（海外分支仓库，和中文字段一一对应）
+```yaml
+# SINOSHOP Asset Metadata metadata.yaml
+# Asset Tier: A / B / C (mandatory)
+asset_level: C
+# Asset display name
+asset_name: VIV assertion test case
+# Brief description
+asset_description: Test case for vortex-induced vibration amplitude check, including PASS and FAIL samples
+# Related project: SinoSFT / SinoPORT / General Sandbox
+related_project: SinoSFT
+# Compatible sandbox version
+sandbox_version: SV-001
+# Contributor info
+contributor_name: SINOSHOP Team
+contributor_contact:
+# License: Apache-2.0 / Restricted-Reproduction-Only / Confidential
+license: Apache-2.0
+# De-identification note (required for A/B; "no sensitive data" for C)
+de-identification_note: No sensitive data, all parameters are public demo samples
+# SHA256 hash of asset file, fill after file ready for attestation
+asset_sha256: ""
+# Engineering boundary: working condition limits, critical for offshore review
+boundary_condition: For cylindrical floating body, flow velocity 0.5~2.5m/s, for algorithm validation only, not for direct engineering use
+# Reference standard / paper / test source
+reference: ASME VIV engineering specification
+submit_time: ""
+related_pr_issue: ""
+```
+
+A级英文简版：
+```yaml
+asset_level: A
+asset_name: Closed-loop VIV active control parameter set
+asset_description: Core control parameters for SinoSFT vortex-induced vibration suppression
+related_project: SinoSFT
+sandbox_version: SV-001
+contributor_name: SINOSHOP Team
+license: Confidential
+de-identification_note: Plaintext file will NOT be uploaded. Only hash attestation, original file kept by contributor.
+asset_sha256: ""
+boundary_condition: Deep submerged tunnel, wave period 4~16s
+reference: Internal prototype test data
+submit_time: ""
+related_pr_issue: ""
+```
+
+B级英文简版：
+```yaml
+asset_level: B
+asset_name: Composite buoy FEM simulation package
+asset_description: Stress simulation input of bionic composite buoy under 100-year return wave condition
+related_project: SinoPORT
+sandbox_version: SV-001
+contributor_name: SINOSHOP Team
+license: Restricted-Reproduction-Only
+de-identification_note: Calibration keys removed, only for sandbox reproduction, commercial redistribution prohibited
+asset_sha256: ""
+boundary_condition: South China Sea extreme sea state, Hs=7.5m, Tp=12s
+reference: DNV offshore standard
+submit_time: ""
+related_pr_issue: ""
+```
+
+---
