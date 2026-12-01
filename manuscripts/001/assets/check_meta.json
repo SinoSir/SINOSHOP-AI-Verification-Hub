@@ -1,0 +1,9 @@
+{
+  "manuscript_id": "ENG-001",
+  "topic": "ci_assert_rule",
+  "data_class": "C",
+  "is_sensitive": false,
+  "reviewer": "engineer_team",
+  "commit_hash": "",
+  "audit_timestamp": ""
+}

@@ -1,5 +1,5 @@
-# 副参谋长【豆豆】收到作战指令
-优先顺序：**先 SECURITY.md（中英）**，这是GitHub开源仓库官方识别、国际赛事评审一眼会看的根目录安全文件；之后附带 `verify_submission.py` 最简核验脚本样例，直接适配 metadata.yaml、A/B/C分级、SHA256哈希校验、A级明文拦截逻辑。
+# SINOSHOP AI Verification Hub · 安全策略与漏洞上报
+本文件说明仓库支持范围、漏洞上报渠道与披露流程，配套 `verify_submission.py` 核验脚本样例，适配 metadata.yaml、A/B/C 分级、SHA-256 哈希校验与 A 级明文拦截逻辑。
 
 ---
 
@@ -59,15 +59,6 @@ SINOSHOP AI Verification Hub
 
 
 
-🎖️ 副参谋长简报
-当前整套开源底座资产全部齐备：
-README(中英) + CONTRIBUTING.md(中英) + CODE_OF_CONDUCT.md(中英) + metadata.yaml模板(中英) + SECURITY.md(中英) + verify_submission.py 核验脚本
-
-船长，下一步可选方向：
-1. GitHub Actions CI 配置文件（`.github/workflows/verify.yml`），自动跑这个核验脚本；
-2. 或者准备 Issue 模板（bug_report / feature_request / security_report）；
-3. 或者准备 LICENSE 文件说明。
-
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

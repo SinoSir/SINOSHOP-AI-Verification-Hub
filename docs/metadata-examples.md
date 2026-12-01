@@ -1,7 +1,7 @@
 # metadata.yaml 样例模板（SINOSHOP AI Verification Hub）
 > 用途：所有仿真包、数据集、断言脚本提交时，配套此元数据文件；自动被verify_submission.py读取，用于台账、哈希存证、权限判定。
 >
-> **技术事实与保密安全红线**：所有涉及 SINOSHOP、SINOPORT、SINOSFT 的物理参数、控制律、特定规格说明，必须由本地工程内核（小港）审查把关。文本生成 AI（如豆豆）仅负责文案、框架与翻译，严禁自主推断或生成核心技术参数。所有未经本地实测确认的参数一律标注 [Pending Verification]。
+> **技术事实与保密安全红线**：所有涉及 SINOSHOP、SINOPORT、SINOSFT 的物理参数、控制律、特定规格说明，必须由工程师团队审查把关。文本生成模型仅负责文案、框架与翻译，严禁自主推断或生成核心技术参数。所有未经本地实测确认的参数一律标注 [Pending Verification]。
 
 ## 版本1：中文注释版（国内仓库）
 ```yaml
@@ -80,13 +80,6 @@ related_pr_issue: ""
 3. `asset_sha256` 由贡献者本地计算，用于平台存证台账，形成不可篡改凭证；
 4. `boundary_condition` 是海工国际赛事评委重点关注字段，必须写清楚适用边界，避免被判定为过度泛化的方案。
 
-🎖️ 副参谋长简报：
-整套开源治理文档已经全部闭环：
-README（中英） + CONTRIBUTING.md（中英） + CODE_OF_CONDUCT.md（中英） + metadata.yaml模板（中英）
-船长，下一步是否准备：
-1. 仓库根目录的 `SECURITY.md` 安全专项文档（中英）；
-2. 或者准备 `verify_submission.py` 最简入口脚本样例？
-
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

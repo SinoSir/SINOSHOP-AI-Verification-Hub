@@ -28,10 +28,16 @@ import argparse
 
 PENDING = '[Pending Verification]'
 WHITELIST_MM = re.compile(r'(2\s*[-~至]\s*5\s*mm|2-5\s*毫米)', re.I)
-# 船长裁定 2026-12-01：SV-001 脱敏教学样例参数白名单。
+# 经审核批准 2026-12-01：SV-001 脱敏教学样例参数白名单。
 # 仅当同行同时出现「具体教学值」与「教学样例注记」时豁免；不削弱未标注 A 级红线判定。
 TEACHING_NOTE = '此参数仅为教学样例'
 TEACHING_SAMPLE = re.compile(r'(0\.12\s*m|2\.5\s*m/s|2\.5\s*米/秒)', re.I)
+
+# 内部称谓拦截：公开发布物中禁止出现内部视角词汇。
+# 任何 PR 触碰以下词汇，CI 直接 FAIL 并输出命中位置。
+INTERNAL_TERMS = re.compile(
+    r'统帅部|内部群|船长|小港|总参谋部|副参谋长|参谋长|豆豆|小迪|作战指令|总攻令|总战报'
+)
 
 # A级红线模式：命中即为Blocked候选
 A_LEVEL_PATTERNS = [
@@ -42,12 +48,12 @@ A_LEVEL_PATTERNS = [
 
 # 扫描的文本扩展名
 TEXT_EXT = {'.md', '.txt', '.yaml', '.yml', '.py', '.json', '.csv', '.sh', '.html'}
-SKIP_DIRS = {'.git', '__pycache__', '.github'}
+SKIP_DIRS = {'.git', '__pycache__'}
 SKIP_FILES = {'_audit_core_secrets.py', 'Glossary.md'}
 
 
 # ---------------------------------------------------------------------------
-# 发布前检查（总攻令 v1.0）：关键文档落盘 / 六重定位 / 占位符 / A级明文关键词
+# 发布前检查（v1.0）：关键文档落盘 / 六重定位 / 占位符 / A级明文关键词
 # ---------------------------------------------------------------------------
 REQUIRED_DOCS = ['docs/Glossary.md', 'docs/PROJECT_BLUEPRINT.md',
                  'docs/demo-attestation-hall-of-merit.md']
@@ -90,6 +96,30 @@ def placeholder_scan(root):
                         for kw in SECRET_KW:
                             if kw in line:
                                 hits.append(f'[SECRET-RISK] {os.path.relpath(full, root)}:{i} {kw}')
+            except OSError:
+                continue
+    return hits
+
+
+def internal_term_scan(root):
+    """扫描公开文稿中的内部称谓；命中即告警，阻断发布。"""
+    hits = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for fn in filenames:
+            if fn in SKIP_FILES:
+                continue
+            if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
+                continue
+            full = os.path.join(dirpath, fn)
+            try:
+                with open(full, encoding='utf-8', errors='ignore') as f:
+                    for i, line in enumerate(f, 1):
+                        m = INTERNAL_TERMS.search(line)
+                        if m:
+                            hits.append(
+                                f'[INTERNAL-TERM] {os.path.relpath(full, root)}:{i} -> {m.group(0)}'
+                            )
             except OSError:
                 continue
     return hits
@@ -145,10 +175,12 @@ def main():
     tagged = [f for f in findings if f['tagged']]
     rel_errors = release_checks(args.path)
     placeholders = placeholder_scan(args.path)
+    internal_terms = internal_term_scan(args.path)
 
     if args.json:
         print(json.dumps({'findings': findings, 'blocked': len(blocked),
-                          'tagged': len(tagged)}, ensure_ascii=False, indent=2))
+                          'tagged': len(tagged),
+                          'internal_terms': internal_terms}, ensure_ascii=False, indent=2))
     else:
         for f in blocked:
             print(f"[BLOCKED] {f['rule']} {f['file']}:{f['line']} -> {f['match']}")
@@ -158,14 +190,17 @@ def main():
             print(f'[FAIL] {e}')
         for h in placeholders:
             print(h)
+        for h in internal_terms:
+            print(h)
         if not findings:
             print('[PASS] no A-level red-line parameters detected')
-        if not rel_errors and not placeholders:
-            print('[PASS] release checks: required docs present, slogans present, no placeholder/secret risk')
+        if not rel_errors and not placeholders and not internal_terms:
+            print('[PASS] release checks: required docs present, slogans present, '
+                  'no placeholder/secret/internal-term risk')
 
     if blocked:
         sys.exit(2)
-    if tagged or rel_errors or placeholders:
+    if tagged or rel_errors or placeholders or internal_terms:
         sys.exit(1)
     sys.exit(0)
 

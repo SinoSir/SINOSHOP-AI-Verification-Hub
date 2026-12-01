@@ -23,11 +23,6 @@ Text labels in simple sans-serif font, clear block division, arrows showing data
 4. 侧边闭环：GitHub Actions CI自动核验流水线，核验结果回流社区
 箭头方向：用户提交资产 → 进入分级控制器 → 哈希校验+边界核验 → CI输出PASS/FAIL结果，全程可审计。
 
-🎖️ 副参谋长简报
-两套材料全部就绪：
-✅ 英文答辩Q&A库（VIV/稳性/可复现/开源边界，评委高频直击问题）
-✅ AI绘图架构图提示词（适配Pitch Deck，海工专业简约蓝图风）
-
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

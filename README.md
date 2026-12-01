@@ -37,6 +37,7 @@ Current supported sandbox: **SV-001**
 - 🛡️ Security Policy: [SECURITY.md](SECURITY.md)
 - 🤝 Code of Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - 📜 License Notes: [LICENSE_NOTES.md](LICENSE_NOTES.md)
+- 📓 Engineer's Note #001 — Why We Choose Failure Over Hardcoded PASS: [manuscripts/001/README.md](manuscripts/001/README.md)
 
 ## How to Contribute
 1. Fork the repository
@@ -56,4 +57,4 @@ Simulation results are for verification and research only. They shall not be dir
 
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

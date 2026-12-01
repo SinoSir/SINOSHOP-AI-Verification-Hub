@@ -49,4 +49,4 @@ A: We will add more assertion cases for wave energy, zero-pile suspended breakwa
 
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

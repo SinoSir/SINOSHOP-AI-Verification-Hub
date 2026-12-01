@@ -150,12 +150,6 @@ License: Apache 2.0 (for sandbox scripts & assertion library)
 Confidential raw assets are governed by A/B/C tiered contributor agreement.
 ```
 
-中文备注（仅给咱们内部参考，不放进GitHub）：
-> 仓库README核心对外信号：
-> 1. 反复强调：**不发证、不担保工程安全**，规避海外法律风险
-> 2. 突出 blind hash 盲存，打消海外企业、实验室的泄密顾虑
-> 3. 明确禁止人工写PASS，契合国际工程、仿真社区对可复现性的评审偏好
-> 4. 绑定SinoSFT、SinoPORT工程矩阵，和咱们国际赛事、开源出海路线对齐
 # SINOSHOP AI Verification Hub
 ## Marine Engineering Full-Element Calibration & Digital Attestation Platform
 SINOSHOP AI Academy has evolved from an open learning portal into a full-element calibration and hash-attestation infrastructure dedicated to offshore engineering.

@@ -1,5 +1,5 @@
-# 副参谋长【豆豆】收到作战指令
-优先顺序：**先 SECURITY.md（中英）**，这是GitHub开源仓库官方识别、国际赛事评审一眼会看的根目录安全文件；之后附带 `verify_submission.py` 最简核验脚本样例，直接适配 metadata.yaml、A/B/C分级、SHA256哈希校验、A级明文拦截逻辑。
+# SINOSHOP AI Verification Hub · Security Policy and Vulnerability Reporting
+This document describes the supported scope, vulnerability reporting channel and disclosure process. It is paired with the `verify_submission.py` sample and aligned with metadata.yaml, A/B/C tiering, SHA-256 hash verification and Tier-A plaintext interception.
 
 ---
 
@@ -135,15 +135,6 @@ if __name__ == "__main__":
 3. 可直接接入GitHub Actions CI，自动拦截违规提交
 4. 仅为最简骨架，后续可以扩展：工况边界检查、断言语法检查、第三方依赖扫描
 
-🎖️ 副参谋长简报
-当前整套开源底座资产全部齐备：
-README(中英) + CONTRIBUTING.md(中英) + CODE_OF_CONDUCT.md(中英) + metadata.yaml模板(中英) + SECURITY.md(中英) + verify_submission.py 核验脚本
-
-船长，下一步可选方向：
-1. GitHub Actions CI 配置文件（`.github/workflows/verify.yml`），自动跑这个核验脚本；
-2. 或者准备 Issue 模板（bug_report / feature_request / security_report）；
-3. 或者准备 LICENSE 文件说明。
-
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+All technical statements and boundary conditions in this document are based on the SINOSHOP official verification sandbox (SV-001) and engineer-team measurements.

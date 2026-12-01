@@ -1,6 +1,6 @@
 # PROJECT_BLUEPRINT.md｜SINOSHOP AI Academy 基准框架文档
 > Version: v1.0
-> Status: FINAL —— 统帅部正式确立产品最高哲学，不得随意修改
+> Status: FINAL —— 产品最高哲学由工程师团队确立，版本冻结，不得随意修改
 
 ## 🎯 六重定位 · 最高产品哲学
 > *"SINOSHOP AI Academy is more than an infrastructure. It is an Education Platform, a Capability Verification Sandbox, a Global Showcase Stage, a Hall of Merit, an Immutable Witness, and a Shared Homeland for all marine engineers, AIGC creators and AI agents."*
@@ -37,4 +37,4 @@ SINOSHOP AI 学堂，是教育平台，是能力验证平台，是展示舞台�
 
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

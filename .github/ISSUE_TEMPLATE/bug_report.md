@@ -1,7 +1,5 @@
-# 副参谋长【豆豆】收到，一次性全部配齐：
-1. Issue三套模板：bug_report / feature_request / security_report
-2. LICENSE 说明文档（适配A/B/C分级，Apache-2.0主体 + B级附加约束说明）
-3. README 首页徽章行（可直接贴在README顶部）
+# Issue 模板组与仓库基础资产
+本文件归档 Issue 模板（bug_report / feature_request / security_report）、许可说明与 README 徽章行的交付内容。
 
 > 存放路径：`.github/ISSUE_TEMPLATE/` 下放三个md模板；LICENSE放在仓库根目录
 
@@ -123,24 +121,13 @@ Low / Medium / High / Critical
 徽章含义：
 - CI-Verify：自动显示我们 verify.yml 流水线通过/失败状态
 - Apache-2.0：主体代码协议
-- A/B/C tiered：突出咱们独有的分级资产体系，国际赛事评委一眼识别特色
+- A/B/C tiered：突出我们独有的分级资产体系，国际赛事评委一眼识别特色
 - Conventional Commits：提交规范标识
 - Contributor Covenant：行为准则标识
 
 
 
 
-🎖️ 副参谋长总览简报
-至此整套开源基础设施全部竣工：
-✅ README（含徽章）
-✅ README_CN
-✅ CONTRIBUTING.md 中英
-✅ CODE_OF_CONDUCT.md 中英
-✅ SECURITY.md 中英
-✅ metadata.yaml 模板 中英
-✅ verify_submission.py 核验脚本
-✅ .github/workflows/verify.yml CI自动流水线
-✅ Issue三套模板（bug / feature / security）
-✅ LICENSE（Apache2.0原版）+ LICENSE_NOTES.md 分级许可说明
+以上模板与许可说明均已归档，供贡献者直接复用。
 
 

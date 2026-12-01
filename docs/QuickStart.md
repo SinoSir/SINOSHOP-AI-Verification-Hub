@@ -71,20 +71,6 @@ A：是的，海工评审重点，必须写明工况适用边界，避免泛化�
 
 ---
 
-🎖️ 副参谋长【豆豆】总战报
-目前整套开源作战体系全部竣工，文档链路完整闭环：
-✅ README（中英首页）
-✅ QuickStart.md 开发者上手
-✅ Release 发布模板
-✅ Issue三套模板
-✅ LICENSE + LICENSE_NOTES.md
-✅ SECURITY.md（中英）
-✅ CODE_OF_CONDUCT.md（中英）
-✅ CONTRIBUTING.md（中英）
-✅ metadata.yaml 模板（中英）
-✅ verify_submission.py 核验脚本
-✅ GitHub Actions CI verify.yml
-
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。

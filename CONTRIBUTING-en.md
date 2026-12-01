@@ -19,6 +19,7 @@ SINOSHOP AI Verification Hub
 9.1 Conventional Commits Specification
 9.2 Security Reporting Process
 10. Code of Conduct
+11. Engineer's Note Column · Content Standards and Contribution Covenant
 
 ---
 
@@ -37,7 +38,7 @@ Our core values: truth-seeking, reproducibility and clear boundaries.
 2. Failure records and deviation logs shall be attested together; unfavorable results cannot be selectively deleted or hidden.
 3. The platform **does not guarantee physical safety of any engineering design, material, structure or control algorithm**. It only records the execution result under a fixed environment and predefined script.
 4. Highly sensitive core assets shall use the blind hash attestation workflow: compute SHA‑256 locally, submit only the hash value plus de-identified metadata, without uploading plaintext files.
-5. **Technical Facts & Confidentiality Red Line**: All physical parameters, control laws and specific specifications concerning SINOSHOP, SINOPORT or SINOSFT must be reviewed and cleared by the local engineering kernel (Xiaogang). Text-generation AI (such as Doudou) is limited to copywriting, framework drafting and translation; it is strictly forbidden to infer or generate core technical parameters on its own. Any parameter not confirmed by local measurement must be marked `[Pending Verification]`.
+5. **Technical Facts & Confidentiality Red Line**: All physical parameters, control laws and specific specifications concerning SINOSHOP, SINOPORT or SINOSFT must be reviewed and cleared by the engineer team. Text-generation models are limited to copywriting, framework drafting and translation; they are strictly forbidden to infer or generate core technical parameters on their own. Any parameter not confirmed by local measurement must be marked `[Pending Verification]`.
 
 ## 3. A/B/C Tiered Asset Open-Source Policy (Core)
 
@@ -207,8 +208,36 @@ For critical risks including sandbox escape, verification bypass, assertion logi
 
 ---
 
-备注：全文可直接复制用于海外分支仓库 `CONTRIBUTING.md`，Markdown 语法适配 GitHub 原生渲染，和中文版条目一一对齐。
+## 11. Engineer's Note Column · Content Standards and Contribution Covenant
+
+> Core creed: **We do not have to share everything, but everything we share is true.**
+
+We do not disclose every engineering detail (protecting Tier-A confidential technical assets), but everything we publish is traceable, verifiable engineering record. Fabricated conditions, forged test results and invented conclusions are strictly prohibited.
+
+We follow the “do no harm” principle: do not harm others, and do not harm ourselves — no disclosure for attention, no unverified conclusion dressed up as fact, and no exposure of core technology to misuse or attack.
+
+### 11.1 Content Red Lines
+
+1. No fabricated experiments, simulation data or engineering conclusions; no exaggerated performance claims.
+2. No Tier-A confidential designs, unpublished core parameters or internal confidential discussion records.
+3. No internal code names or internal organizational titles. All contributions use “we / the engineer team” as the subject.
+4. No presentation that suggests whitewashed or fictional packaging. If inaccurate content is found, we will retract and correct it proactively.
+
+### 11.2 Three-Value Self-Check (mandatory before publication; withhold if unmet)
+
+- ✅ **Cognitive value**: reusable pitfall guides, mechanism breakdowns and boundary notes. Examples: floating-body stability criteria, CI guardrail rules, simulation boundary limits, test error analysis.
+- ✅ **Reusable value**: de-identified resources attached — code snippets, metadata templates, log templates, simulation config samples or verification scripts.
+- ✅ **Philosophical value**: universal engineering insight beyond a single project, useful to other engineering domains.
+
+### 11.3 Review Mechanism
+
+Every submission passes two gates: the automated context audit script (`_audit_core_secrets.py`) and human review, checking confidential keywords, exaggerated claims and data-provenance markers. Internal-title hits raise an immediate alert and block publication.
+
+### 11.4 Column Entry Points
+
+- Column preface and first note: `manuscripts/001/README.md`
+- Reusable code and metadata: `manuscripts/001/assets/`
 
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+All technical statements and boundary conditions in this document are based on the SINOSHOP official verification sandbox (SV-001) and engineer-team measurements.

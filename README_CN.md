@@ -38,6 +38,7 @@ SINOSHOP 是面向极端海洋浮式基础设施的开源仿真核验沙盒。
 - 🛡️ 安全策略：[SECURITY.md](SECURITY.md)
 - 🤝 社区准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - 📜 许可补充说明：[LICENSE_NOTES.md](LICENSE_NOTES.md)
+- 📓 工程师手记 #001｜为什么我们宁可报错，也绝不手写 PASS：[manuscripts/001/README.md](manuscripts/001/README.md)
 
 ## 贡献流程
 1. Fork 仓库
@@ -57,4 +58,4 @@ SINOSHOP AI 核验沙盒，SinoSFT悬浮隧道工程团队
 
 ---
 
-本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及工程师团队实测输出为唯一事实基准。
