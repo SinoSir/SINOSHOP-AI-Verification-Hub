@@ -1,49 +1,40 @@
-# SINOSHOP AI Verification Hub 全套成果总结
-> 定位：SINOSHOP AI学堂升级为**海工全要素校准与哈希数字存证平台**，从教学平台转变为「公证人+校准台」核验基础设施；核心机制：**A/B/C三级资产分级管理、SHA‑256哈希存证、自动化脚本判定PASS/FAIL/BLOCKED，禁止人工写PASS，失败记录强制存证；只记录核验行为完整性，不对工程物理安全做担保**；适配SinoSFT悬浮隧道、SinoPORT悬浮港，面向开源社区与国际赛事评审。
+# PROJECT_BLUEPRINT.md｜SINOSHOP AI Academy 基准框架文档
+> Version: v1.0
+> Status: FINAL —— 统帅部正式确立产品最高哲学，不得随意修改
 
-## 一、顶层方案与边界约束
-1. **愿景修正**：剔除“万无一失”作为工程性能承诺，转为平台流程可控；平台只输出「指定环境、脚本下的核验结果+哈希时间戳」，不等于工程合格认证。
-2. **三层核验流水线**：自动化初检 → 复现比对 → 可选专家复审，专家意见独立归档，不篡改自动核验标记。
-3. **P0‑P1‑P2分阶段部署**：P0打通最小可信闭环（SV‑001教学包）；P1扩展多要素接入、盲哈希通道；P2私有化部署、专家复审增值服务。
-4. **资产分级规则**
-    - **A级（核心涉密）**：不上传明文，仅提交本地SHA‑256哈希+脱敏元数据盲存证；
-    - **B级（受限复现）**：脱敏入库，仅沙盒内学术复现，禁止商用二次分发；
-    - **C级（完全开源）**：Apache‑2.0协议，脚本、样例、文档全部开放。
+## 🎯 六重定位 · 最高产品哲学
+> *"SINOSHOP AI Academy is more than an infrastructure. It is an Education Platform, a Capability Verification Sandbox, a Global Showcase Stage, a Hall of Merit, an Immutable Witness, and a Shared Homeland for all marine engineers, AIGC creators and AI agents."*
 
-## 二、完整GitHub仓库交付物（中英双语配套，可直接部署）
-### 仓库根目录文件
-1. `README.md`（英文主首页）、`README_CN.md`（中文首页）：项目简介、核心组件、沙盒版本SV‑001、导航链接、贡献流程、免责、徽章；
-2. `LICENSE`：原版Apache‑2.0协议；`LICENSE_NOTES.md`：A/B/C分级许可补充说明；
-3. `SECURITY.md`（中英）：安全维护版本、漏洞保密上报SLA、分级安全约束、不负责范围；
-4. `CODE_OF_CONDUCT.md`（中英）：社区行为准则，改编自Contributor Covenant 2.0，新增A级资产禁止公开泄露约束；
-5. `verify_submission.py`：核心核验入口脚本，校验metadata、拦截A级明文、哈希比对，退出码`0=PASS /1=FAIL /2=BLOCKED`。
+**中文释义：**
+SINOSHOP AI 学堂，是教育平台，是能力验证平台，是展示舞台，是功勋榜，是见证者，是全体海工及 AIGC 创作者与 AI 智能体的共同家园。
 
-### 子目录文件
-1. `.github/workflows/verify.yml`：GitHub Actions CI配置，push/PR自动运行核验脚本，阻断不合规合并；
-2. `.github/ISSUE_TEMPLATE/`：三套Issue模板 `bug_report.md`、`feature_request.md`、`security_report.md`；
-3. `.github/RELEASE_TEMPLATE.md`：Release发布模板，记录功能、修复、资产更新、校验状态；
-4. `docs/QuickStart.md`：开发者快速上手，依赖、克隆、本地预校验、提交规范、FAQ；
-5. `CONTRIBUTING.md / CONTRIBUTING‑en.md`：完整贡献规范，包含底层铁律、A/B/C规则、PR规范、脚本开发、Conventional Commits提交规范、安全上报流程；
-6. `metadata.yaml`（中英模板）：每份资产强制配套元数据，记录等级、边界工况、哈希、引用；
-7. `assets/c/viv‑demo‑case`：C级VIV涡激振动可直接运行演示测试包。
+### 六重定位对应功能映射（所有模块的最终意义）
+1. **Education Platform｜教育平台**：求真实训、SV-001 教学沙盒、QuickStart 快速上手、教程样例库。面向学习者完成海工仿真核验、开源贡献能力训练。
+2. **Capability Verification Sandbox｜能力验证平台**：verify_submission.py 自动化断言流水线、A/B/C 资产分级、PASS/FAIL/BLOCKED 判定、仿真边界校验，对碳基人与硅基智能体输出可复现的能力核验结果。
+3. **Global Showcase Stage｜全球展示舞台**：公开样例库、Release 发布、国际赛事输出、Wiki 公开归档，向全球海工社区展示创新方案与仿真成果。
+4. **Hall of Merit｜功勋榜**：DevLog 贡献记录、存证演示页功勋展示台、贡献者 ID + 哈希回执归档、悬赏任务成果沉淀，记录每一位参与者的工程贡献与历史功绩。
+5. **Immutable Witness｜不可篡改见证者**：SHA-256 时间戳哈希存证、失败记录强制留痕、盲哈希存证、不可篡改台账；仅证明记录完整性，**不担保工程物理安全**。
+6. **Shared Homeland｜共同家园**：A/B/C 分级开源治理、Code of Conduct 社区准则、Issue/PR 协作机制；海工工程师、AIGC 创作者、AI 智能体平等共建的开放共同体。
 
-### GitHub Wiki大纲
-分为：项目首页、海工原理板块、仿真边界说明（评委重点）、赛事答辩归档区、开发文档索引、FAQ；明确仿真不确定性、误差棒、禁止外推工况。
+## 底层不可动摇铁律（继承原有体系）
+1. 人可以编写断言脚本，**禁止人工写入 PASS 标记**，结果由脚本退出码自动判定。
+2. 失败、偏差日志强制存证，不选择性隐藏不利记录。
+3. A 级涉密资产仅允许盲哈希存证，仓库拒绝接收明文。
+4. 存证 = 记录行为完整性，**≠ 工程安全合格认证**。
+5. 仿真必须填写 boundary_condition 工况边界，禁止无边界外推模型结论。
 
-## 三、赛事&答辩配套材料
-1. **英文Q&A库+7分钟精简小抄**：覆盖VIV涡激振动、浮体稳定性、可复现性、开源知识产权边界；明确浮体稳性工程措施：潮汐虹吸压载、动态载荷抵消、多级前置消浪、桁架浮舱、内外压缓冲、海啸应急下沉预案，同时说明系统适用低频海况边界。
-2. **9页英文Pitch Deck讲稿**：7‑8分钟路演，适配国际海工赛事。
-3. **AI架构绘图提示词**：四层数据流架构（社区层→沙盒核心层→资产数据层→CI闭环），用于PPT配图。
-4. **国际赛事表单摘要**：长短两版英文一句话项目简介。
+## 三层核验流水线
+自动化初检 → 复现比对层 → 可选专家复审层
+专家复审意见独立归档，绝不改写自动化核验标记。
 
-## 四、参考与工程实践指引
-1. 参考优秀开源仓库：Apache Arrow/Superset/NiFi、PyTorch、OpenSSL、MindSpore、Kubernetes、Rust‑lang，借鉴测试、CI、数据集、安全披露、社区治理。
-2. 整套工程铁律汇总
-    - 人可写脚本，**禁止手动写PASS**；核验结果完全由脚本退出码控制；
-    - 失败记录、偏差日志强制存证，不选择性隐藏；
-    - A级资产只存哈希，仓库拒收明文涉密文件；
-    - 所有仿真资产必须填写`boundary_condition`工况边界，禁止模型无边界外推；
-    - 存证只证明文件完整性，**绝不等于工程安全认证**；高危漏洞不走公开Issue，使用保密上报渠道。
+## 分阶段里程碑
+- P0：v1.0 最小可信闭环，SV-001 教学沙盒，功勋榜预留 UI 位，完整开源文档体系。
+- P1：多要素接入、盲哈希正式通道、DevLog-功勋榜数据打通。
+- P2：私有化部署、付费专家复审、生态商业化服务。
 
-> 整套体系实现：代码流水线自动化校验、资产分级管控、哈希不可篡改存证、文档中英双语对齐，兼顾开源开放与知识产权保护，满足科研开发、国际赛事评审双重要求。
+## 对外免责总纲
+参见根目录免责声明、SECURITY.md、LICENSE_NOTES.md。
 
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

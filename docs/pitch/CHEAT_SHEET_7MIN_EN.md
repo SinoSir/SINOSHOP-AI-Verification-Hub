@@ -42,8 +42,11 @@ A: No. Tier B assets are restricted for reproduction only.
 【中文提示】不行，B级仅限复现，不允许商用
 
 Q: What is your open-source roadmap?
-A: We will add more assertion cases for wave energy, floating breakwater and structural stress. Core logic stays open.
+A: We will add more assertion cases for wave energy, zero-pile suspended breakwater module and structural stress. Core logic stays open.
 【中文提示】持续新增波浪能、防波堤、结构应力断言样例，核心逻辑保持开源
 
 ---
 
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

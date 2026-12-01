@@ -37,6 +37,7 @@ Our core values: truth-seeking, reproducibility and clear boundaries.
 2. Failure records and deviation logs shall be attested together; unfavorable results cannot be selectively deleted or hidden.
 3. The platform **does not guarantee physical safety of any engineering design, material, structure or control algorithm**. It only records the execution result under a fixed environment and predefined script.
 4. Highly sensitive core assets shall use the blind hash attestation workflow: compute SHA‑256 locally, submit only the hash value plus de-identified metadata, without uploading plaintext files.
+5. **Technical Facts & Confidentiality Red Line**: All physical parameters, control laws and specific specifications concerning SINOSHOP, SINOPORT or SINOSFT must be reviewed and cleared by the local engineering kernel (Xiaogang). Text-generation AI (such as Doudou) is limited to copywriting, framework drafting and translation; it is strictly forbidden to infer or generate core technical parameters on its own. Any parameter not confirmed by local measurement must be marked `[Pending Verification]`.
 
 ## 3. A/B/C Tiered Asset Open-Source Policy (Core)
 
@@ -207,3 +208,7 @@ For critical risks including sandbox escape, verification bypass, assertion logi
 ---
 
 备注：全文可直接复制用于海外分支仓库 `CONTRIBUTING.md`，Markdown 语法适配 GitHub 原生渲染，和中文版条目一一对齐。
+
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

@@ -85,3 +85,6 @@ A：是的，海工评审重点，必须写明工况适用边界，避免泛化�
 ✅ verify_submission.py 核验脚本
 ✅ GitHub Actions CI verify.yml
 
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

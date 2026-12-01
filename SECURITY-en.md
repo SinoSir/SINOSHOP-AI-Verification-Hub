@@ -143,3 +143,7 @@ README(中英) + CONTRIBUTING.md(中英) + CODE_OF_CONDUCT.md(中英) + metadata
 1. GitHub Actions CI 配置文件（`.github/workflows/verify.yml`），自动跑这个核验脚本；
 2. 或者准备 Issue 模板（bug_report / feature_request / security_report）；
 3. 或者准备 LICENSE 文件说明。
+
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

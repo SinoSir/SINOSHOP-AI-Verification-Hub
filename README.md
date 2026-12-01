@@ -1,19 +1,10 @@
-# 副参谋长【豆豆】收到，三件作战文件一次性交付，全部对齐现有整套体系、A/B/C分级、沙盒SV-001、海工悬浮隧道SinoSFT/SinoPORT定位，面向国际海工开源评审、开发者、赛事评委。
-> 目录总览
-> 1. README.md（英文版，主首页）
-> 2. README_CN.md（中文版）
-> 3. .github/RELEASE_TEMPLATE.md（Release发布模板）
-> 4. docs/QuickStart.md（开发者快速上手文档）
-
----
-
-## 1. README.md（英文｜仓库主首页）
-```markdown
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/REPLACE_OWNER/REPLACE_REPO/verify.yml?branch=main&label=CI-Verify)]
 
 
 
 
+
+> *"SINOSHOP AI Academy is more than an infrastructure. It is an Education Platform, a Capability Verification Sandbox, a Global Showcase Stage, a Hall of Merit, an Immutable Witness, and a Shared Homeland for all marine engineers, AIGC creators and AI agents."*
 
 # SINOSHOP AI Verification Hub
 Offshore Full-Element Calibration & Hash Attestation Sandbox
@@ -28,7 +19,7 @@ The core innovation is **A/B/C tiered asset management**:
 - Tier B: Restricted reproducible assets. Allowed for sandbox internal validation; commercial redistribution prohibited.
 - Tier C: Fully open assets under Apache-2.0, including assertion scripts, test cases, templates and workflow.
 
-This project supports research, competition demonstration and collaborative verification of submerged floating tunnel, floating breakwater, wave energy and offshore green energy infrastructure.
+This project supports research, competition demonstration and collaborative verification of submerged floating tunnel, zero-pile suspended breakwater module, wave energy and offshore green energy infrastructure.
 
 ## Core Components
 - `verify_submission.py`: Entry validator for metadata, file hash and tier rule enforcement
@@ -62,7 +53,7 @@ SINOSHOP AI Verification Hub, SinoSFT Floating Tunnel Engineering Team.
 
 ## Disclaimer
 Simulation results are for verification and research only. They shall not be directly used as formal engineering design approval.
-```
 
 ---
 
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

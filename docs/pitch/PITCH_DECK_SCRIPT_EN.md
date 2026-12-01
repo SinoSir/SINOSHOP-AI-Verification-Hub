@@ -4,7 +4,7 @@ Slide1｜封面（0:00–0:35）
 Title: SINOSHOP Verification Hub — For SinoSFT & SinoPORT Offshore Floating Infrastructure
 Script:
 Good morning, respected judges.
-We are the SinoSFT team. Today we present SINOSHOP, an open, auditable sandbox for offshore floating structure simulation and verification.
+We are the SinoSFT team. Today we present SINOSHOP, an open, auditable sandbox for offshore composite pontoon / zero-pile suspended structure simulation and verification.
 Our core innovation is the A/B/C tiered asset management system with SHA‑256 hash attestation.
 
 Slide2｜Project Background & Pain Points（0:35–1:20）
@@ -48,7 +48,7 @@ Anyone can repeat our validation, which meets the standard of offshore engineeri
 Slide8｜Demo Case & Roadmap（5:40–6:30）
 Script:
 This is our Tier C VIV demo case, ready for public review.
-In future, we will add assertion modules for wave energy, floating breakwater and structural stress.
+In future, we will add assertion modules for wave energy, zero-pile suspended breakwater module and structural stress.
 Core verification logic will stay open continuously.
 
 Slide9｜Conclusion & Q&A（6:30–7:30）
@@ -57,3 +57,6 @@ To sum up, SINOSHOP provides a trusted, reproducible sandbox for extreme marine 
 We balance open sharing and intellectual property protection with tiered attestation.
 Thank you for your time. We are ready for your questions.
 
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

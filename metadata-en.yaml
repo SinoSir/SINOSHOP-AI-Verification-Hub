@@ -1,6 +1,7 @@
-## 版本2：英文注释版（海外分支仓库，和中文字段一一对应）
+## Version 2: English-commented template (overseas branch repository, one-to-one with Chinese fields)
 ```yaml
 # SINOSHOP Asset Metadata metadata.yaml
+# **Technical Facts & Confidentiality Red Line**: All physical parameters, control laws and specific specifications concerning SINOSHOP, SINOPORT or SINOSFT must be reviewed and cleared by the local engineering kernel (Xiaogang). Text-generation AI (such as Doudou) is limited to copywriting, framework drafting and translation; it is strictly forbidden to infer or generate core technical parameters on its own. Any parameter not confirmed by local measurement must be marked `[Pending Verification]`.
 # Asset Tier: A / B / C (mandatory)
 asset_level: C
 # Asset display name
@@ -21,7 +22,7 @@ de-identification_note: No sensitive data, all parameters are public demo sample
 # SHA256 hash of asset file, fill after file ready for attestation
 asset_sha256: ""
 # Engineering boundary: working condition limits, critical for offshore review
-boundary_condition: For cylindrical floating body, flow velocity 0.5~2.5m/s, for algorithm validation only, not for direct engineering use
+boundary_condition: For cylindrical floating body, flow velocity 0.5~2.5m/s (teaching sample, not locally measured [Pending Verification]), for algorithm validation only, not for direct engineering use
 # Reference standard / paper / test source
 reference: ASME VIV engineering specification
 submit_time: ""
@@ -56,10 +57,14 @@ contributor_name: SINOSHOP Team
 license: Restricted-Reproduction-Only
 de-identification_note: Calibration keys removed, only for sandbox reproduction, commercial redistribution prohibited
 asset_sha256: ""
-boundary_condition: South China Sea extreme sea state, Hs=7.5m, Tp=12s
+boundary_condition: South China Sea extreme sea-state sample, Hs=7.5m, Tp=12s (teaching sample, not locally measured [Pending Verification])
 reference: DNV offshore standard
 submit_time: ""
 related_pr_issue: ""
 ```
 
 ---
+
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

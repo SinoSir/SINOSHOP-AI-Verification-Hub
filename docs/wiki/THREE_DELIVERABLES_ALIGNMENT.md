@@ -26,7 +26,7 @@
     - boundary_condition 字段填写规范
 2. 分工况边界清单
     - 涡激振动VIV仿真边界（流速、雷诺数、波浪周期、阻尼范围）
-    - 浮体结构应力仿真边界（百年一遇/50年一遇海况）
+    - 复合浮筒/零桩基悬浮结构应力仿真边界（百年一遇/50年一遇海况）
     - 通航坡度、跨距、吃水深度边界
     - 能源模块（潮汐/波浪/光伏）仿真边界
 3. 仿真不确定性、误差棒说明规范
@@ -78,7 +78,7 @@ contributor_contact:
 license: Apache-2.0
 de-identification_note: 无敏感数据，全部为公开教学仿真样例
 asset_sha256: ""
-boundary_condition: 圆柱浮体，来流流速0.5~2.5 m/s，雷诺数Re=1e4~2e5，仅用于算法断言校验，不直接用于工程设计
+boundary_condition: 圆柱浮体，来流流速0.5~2.5 m/s，雷诺数Re=1e4~2e5（教学样例值，未经本地实测 [Pending Verification]），仅用于算法断言校验，不直接用于工程设计
 reference: ASME VIV engineering specification
 submit_time: ""
 related_pr_issue: ""
@@ -116,7 +116,7 @@ flow_velocity,wave_period,damping_ratio,amplitude_limit
 中文释义：一套面向海洋浮式基础设施的分级存证开源沙盒，支持SinoSFT悬浮隧道、SinoPORT悬浮港的涡激振动、波浪载荷仿真复现与SHA-256哈希核验。
 
 ### 版本B（信息饱满版，表单允许更长文本时使用）
-> SINOSHOP is an open, auditable verification sandbox for extreme marine floating infrastructure. It adopts A/B/C tiered asset management to validate simulation datasets, execute vortex-induced vibration assertion checks, and provide SHA-256 hash attestation for submerged floating tunnel and floating breakwater innovation research and offshore competition demonstration.
+> SINOSHOP is an open, auditable verification sandbox for extreme marine floating infrastructure. It adopts A/B/C tiered asset management to validate simulation datasets, execute vortex-induced vibration assertion checks, and provide SHA-256 hash attestation for submerged floating tunnel and zero-pile suspended breakwater module innovation research and offshore competition demonstration.
 
 中文释义：SINOSHOP是面向极端海洋浮式基础设施的可审计开源核验沙盒，采用A/B/C三级资产管理，完成仿真数据集校验、涡激振动断言核验，并为悬浮隧道、悬浮防波堤创新研究与国际海工赛事演示提供SHA256哈希存证。
 

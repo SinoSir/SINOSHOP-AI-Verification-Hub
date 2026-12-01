@@ -1,10 +1,11 @@
-## 2. README_CN.md（中文版｜国内阅读）
-```markdown
+
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/REPLACE_OWNER/REPLACE_REPO/verify.yml?branch=main&label=CI-Verify)]
 
 ![Repo Status](https://img.shields.io/badge/asset-tiered-A/B/C-orange)
 
 
+
+> **SINOSHOP AI 学堂，是教育平台，是能力验证平台，是展示舞台，是功勋榜，是见证者，是全体海工及 AIGC 创作者与 AI 智能体的共同家园。**
 
 # SINOSHOP AI 核验沙盒
 海工全要素校准与哈希存证平台
@@ -53,8 +54,7 @@ SINOSHOP AI 核验沙盒，SinoSFT悬浮隧道工程团队
 
 ## 免责声明
 仿真输出仅用于研究、比对核验，不直接作为正式工程设计审批依据。
-```
-
-> 替换提示：两处 `REPLACE_OWNER/REPLACE_REPO` 替换为你的真实仓库地址，CI徽章正常显示。
 
 ---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

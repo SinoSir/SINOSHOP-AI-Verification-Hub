@@ -27,3 +27,7 @@ Text labels in simple sans-serif font, clear block division, arrows showing data
 两套材料全部就绪：
 ✅ 英文答辩Q&A库（VIV/稳性/可复现/开源边界，评委高频直击问题）
 ✅ AI绘图架构图提示词（适配Pitch Deck，海工专业简约蓝图风）
+
+---
+
+本文件中所有技术表述与边界条件，均以 SINOSHOP 官方核验沙盒（SV-001）及本地底层工程内核输出为唯一事实基准。

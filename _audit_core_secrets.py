@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+SINOSHOP _audit_core_secrets.py
+A级红线安检：毫米尺寸 / 特定材料牌号 / 核心控制参数
+挂载点：.github/workflows/verify.yml —— A级红线命中即 exit 2，阻断合并。
+
+判据（脚本唯一裁定，不手写 PASS）：
+  exit 0 = PASS     未发现红线参数
+  exit 1 = FAIL     发现疑似参数但未标注，需脱敏或标注 [Pending Verification]
+  exit 2 = BLOCKED  A级红线命中（控制律/牌号/毫米规格 且无免检标注）
+
+白名单（经核验允许公开）：
+  - 2-5mm 位移包络（公开结论级指标）
+  - 同行含 [Pending Verification] 者降级为 FAIL 提示，不直接 BLOCKED
+  - 本脚本自身、docs/Glossary.md（术语表列的是禁用词示例）
+
+用法：
+  python _audit_core_secrets.py                # 扫描仓库全树
+  python _audit_core_secrets.py --json         # JSON 输出
+  python _audit_core_secrets.py --path <dir>   # 指定目录
+"""
+import os
+import re
+import sys
+import json
+import argparse
+
+PENDING = '[Pending Verification]'
+WHITELIST_MM = re.compile(r'(2\s*[-~至]\s*5\s*mm|2-5\s*毫米)', re.I)
+
+# A级红线模式：命中即为Blocked候选
+A_LEVEL_PATTERNS = [
+    ('MILLIMETER_SPEC', re.compile(r'(?<![\d.])\d{1,4}(?:\.\d+)?\s*(?:mm|毫米)\b', re.I)),
+    ('MATERIAL_GRADE', re.compile(r'\b(?:Q235|Q345|Q355|Q390|Q420|316L|304L|2205|Ti-?6Al-?4V|6061-?T6|7075-?T6|S355|AH36|DH36|EH36)\b', re.I)),
+    ('CONTROL_PARAM', re.compile(r'(?:(?:控制律|闭环控制参数|增益系数|标定值|配方|配比|质量分数|wt%)[^\n]{0,24}(?:[=＝:：]\s*[\d.]|为\s*[\d.]))|(?:\b(?:Kp|Ki|Kd|gain)\s*[=＝]\s*[\d.]+)', re.I)),
+]
+
+# 扫描的文本扩展名
+TEXT_EXT = {'.md', '.txt', '.yaml', '.yml', '.py', '.json', '.csv', '.sh', '.html'}
+SKIP_DIRS = {'.git', '__pycache__', '.github'}
+SKIP_FILES = {'_audit_core_secrets.py', 'Glossary.md'}
+
+
+# ---------------------------------------------------------------------------
+# 发布前检查（总攻令 v1.0）：关键文档落盘 / 六重定位 / 占位符 / A级明文关键词
+# ---------------------------------------------------------------------------
+REQUIRED_DOCS = ['docs/Glossary.md', 'docs/PROJECT_BLUEPRINT.md',
+                 'docs/demo-attestation-hall-of-merit.md']
+SLOGAN_EN = 'Education Platform, a Capability Verification Sandbox, a Global Showcase Stage, a Hall of Merit, an Immutable Witness'
+SLOGAN_ZH = '是教育平台，是能力验证平台，是展示舞台，是功勋榜，是见证者'
+# 仅检测真实待替换占位符；【xxx】为文档正常用语（如【盲哈希存证】），不纳入
+PLACEHOLDER = re.compile(r'REPLACE_OWNER|REPLACE_REPO')
+SECRET_KW = ['A级原始明文', '机密配方', '涉密海试原始数据(明文)']
+
+
+def release_checks(root):
+    errors = []
+    for rel in REQUIRED_DOCS:
+        if not os.path.exists(os.path.join(root, rel)):
+            errors.append(f'[MISSING DOC] {rel}')
+    for name, slogan in [('README.md', SLOGAN_EN), ('README_CN.md', SLOGAN_ZH)]:
+        fp = os.path.join(root, name)
+        if not os.path.exists(fp):
+            errors.append(f'[MISSING DOC] {name}')
+        elif slogan not in open(fp, encoding='utf-8', errors='ignore').read():
+            errors.append(f'[SLOGAN MISSING] {name}')
+    return errors
+
+
+def placeholder_scan(root):
+    hits = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for fn in filenames:
+            if fn in SKIP_FILES:
+                continue
+            if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
+                continue
+            full = os.path.join(dirpath, fn)
+            try:
+                with open(full, encoding='utf-8', errors='ignore') as f:
+                    for i, line in enumerate(f, 1):
+                        if PLACEHOLDER.search(line):
+                            hits.append(f'[PLACEHOLDER] {os.path.relpath(full, root)}:{i}')
+                        for kw in SECRET_KW:
+                            if kw in line:
+                                hits.append(f'[SECRET-RISK] {os.path.relpath(full, root)}:{i} {kw}')
+            except OSError:
+                continue
+    return hits
+
+
+def scan(root):
+    findings = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for fn in filenames:
+            if fn in SKIP_FILES:
+                continue
+            ext = os.path.splitext(fn)[1].lower()
+            if ext not in TEXT_EXT:
+                continue
+            full = os.path.join(dirpath, fn)
+            rel = os.path.relpath(full, root).replace('\\', '/')
+            try:
+                with open(full, 'r', encoding='utf-8') as f:
+                    lines = f.readlines()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for lineno, line in enumerate(lines, 1):
+                for rule, pat in A_LEVEL_PATTERNS:
+                    m = pat.search(line)
+                    if not m:
+                        continue
+                    if rule == 'MILLIMETER_SPEC' and WHITELIST_MM.search(line):
+                        continue
+                    tagged = PENDING in line
+                    findings.append({
+                        'rule': rule,
+                        'file': rel,
+                        'line': lineno,
+                        'match': m.group(0),
+                        'tagged': tagged,
+                        'text': line.strip()[:160],
+                    })
+    return findings
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--json', action='store_true')
+    ap.add_argument('--path', default=os.path.dirname(os.path.abspath(__file__)))
+    args = ap.parse_args()
+
+    findings = scan(args.path)
+    blocked = [f for f in findings if not f['tagged']]
+    tagged = [f for f in findings if f['tagged']]
+    rel_errors = release_checks(args.path)
+    placeholders = placeholder_scan(args.path)
+
+    if args.json:
+        print(json.dumps({'findings': findings, 'blocked': len(blocked),
+                          'tagged': len(tagged)}, ensure_ascii=False, indent=2))
+    else:
+        for f in blocked:
+            print(f"[BLOCKED] {f['rule']} {f['file']}:{f['line']} -> {f['match']}")
+        for f in tagged:
+            print(f"[WARN]    {f['rule']} {f['file']}:{f['line']} -> {f['match']} ({PENDING})")
+        for e in rel_errors:
+            print(f'[FAIL] {e}')
+        for h in placeholders:
+            print(h)
+        if not findings:
+            print('[PASS] no A-level red-line parameters detected')
+        if not rel_errors and not placeholders:
+            print('[PASS] release checks: required docs present, slogans present, no placeholder/secret risk')
+
+    if blocked:
+        sys.exit(2)
+    if tagged or rel_errors or placeholders:
+        sys.exit(1)
+    sys.exit(0)
+
+
+if __name__ == '__main__':
+    main()
