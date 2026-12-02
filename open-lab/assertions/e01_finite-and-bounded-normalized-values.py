@@ -1,30 +1,44 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Open-lab exercise e01: Finite and bounded normalized values.
+"""Open-lab first lesson - exercise E01: finite and bounded normalized values.
 
 Teaching-only logic check. No engineering warranty.
-Run: python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01.json
-"""
-import hashlib, json, math, re, sys
-from pathlib import Path
+This lesson script uses ONLY the Python standard library, so it runs in a clean
+environment with no third-party packages installed.
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
-from verify_submission import verify_ufic
+Run:
+    python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01.json
+    python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01_counterexample.json
+"""
+import json, math, sys
+from pathlib import Path
 
 CASE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "cases" / "case_e01.json"
 
 
 def main():
     data = json.loads(CASE.read_text(encoding="utf-8"))
-    s = data.get("seq", [])
-    d = data.get("direction", "up")
+    values = data.get("values", [])
     lo, hi = data.get("lower", 0.0), data.get("upper", 1.0)
-    p = data.get("points", [])
-    ok = bool(all(isinstance(v,(int,float)) and math.isfinite(v) and lo <= v <= hi for v in data["values"]))
-    if not ok:
-        print("[FAIL] e01 Finite and bounded normalized values")
+    case_id = data.get("case_id", "UNKNOWN")
+
+    bad = []
+    for i, v in enumerate(values):
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            bad.append("index %d value=%r is not a finite number" % (i, v))
+        elif not (lo <= v <= hi):
+            bad.append("index %d value=%r is outside the inclusive band [%s, %s]" % (i, v, lo, hi))
+
+    if bad:
+        print("[FAIL] E01 finite & bounded normalized values | case=%s" % case_id)
+        print("        checked %d value(s) against band [%s, %s]" % (len(values), lo, hi))
+        print("        unmet condition(s): %s" % "; ".join(bad))
+        print("        meaning: a stated input condition was not met; no engineering conclusion is drawn.")
         return 1
-    print("[PASS] e01 values bounded and finite")
+
+    print("[PASS] E01 finite & bounded normalized values | case=%s" % case_id)
+    print("        verified: all %d value(s) are finite numbers within the inclusive band [%s, %s]" % (len(values), lo, hi))
+    print("        scope: this PASS means ONLY that this assertion passed for this case under these inputs; it is NOT an engineering validation.")
     return 0
 
 

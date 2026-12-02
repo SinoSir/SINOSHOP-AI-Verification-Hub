@@ -1,50 +1,76 @@
-# 开放工程仿真断言｜面向全球工程师的数字孪生免费练兵场
-# Open Engineering Simulation Assertions | A Free Digital Twin Sandbox for Global Engineers
+# 善乐生开放工程仿真验证沙盒｜首批 32 组可复现断言
+# SINOSHOP Open Engineering Simulation Sandbox | First 32 Reproducible Assertions
+
+> 【▶️ 运行第一个样例】见下方首课入口 · 【📦 下载首批 32 组断言】见下方下载入口
 
 ---
 
 ## 中文
 
-在生成式 AI 快速产出工程方案的当下，大量仿真结果缺少可复现、可核验的物理逻辑。我们认为：**学会验证，和学会生成同等重要。**
+**学会验证，和学会生成同等重要。**
 
-SINOSHOP 善乐生 AI 开放学堂，正式开放脱敏仿真断言沙盒，作为永久免费开源教学资源。
+一份仿真结果，别人能否用同样的输入重新跑出来？结果出现偏差时，能否定位到具体的检查项？
 
-> 说明：512 组断言是我们长期建设目标，**本次首批上线 32 组独立断言脚本 + 配套脱敏样例**，配套核验脚本 `verify_submission.py`、一键批量测试 `run_all.py`。
-> 高校师生、海洋工程研究者、开源开发者、AI 工程实践者，可以直接克隆仓库，本地运行，复现基础水动力、结构容差校验逻辑。
+SINOSHOP 善乐生 AI 开放学堂**首批开放 32 组工程仿真断言及配套脱敏算例**，覆盖基础水动力与结构容差校验。**长期建设目标为 512 组。** 你可以在本地运行单个样例，也可以用 `run_all.py` 批量检查。
 
-这是一个共建式数字孪生试验场：
-大家调试、复现、比对仿真结果时，发现的工况偏差、逻辑漏洞，提交的 Issue 与优化 PR，都将持续反哺底座迭代。
-参与者产出有效的算法优化、技术解读，我们将通过 UFIC 哈希时间戳存证体系，为贡献留存可信记录、提供公开署名，成果权属归贡献者本人。
+> 口径说明：首批公开 32 组，长期建设目标 512 组。「512」为规划目标，当前可下载、可运行的是首批 32 组。术语统一以仓库实际统计「组」为准。
+
+**第一次来，先跑一个样例。** 查看预期结果，改动一项输入，再看核验报告指出了什么变化。首课提供一个正例和一个有意改动的反例，让你看到哪条断言通过、哪条失败，以及如何读报告。如果发现结果偏差，欢迎提交 Issue，附上算例版本、运行环境、预期结果与实际结果。
+
+### 首课 · 两个直达入口
+
+- 【▶️ 运行第一个样例】→ 首课指南（正例 + 反例 + 报告读法）：[open-lab/FIRST_LESSON.md](FIRST_LESSON.md)，学堂入口 `https://ou.sinoshop.org/`
+- 【📦 下载首批 32 组断言】→ SFT 仓库 Release 压缩包（含 32 断言 + 脱敏算例 + 首课）：`https://github.com/SINOSHOP-OPEN/sinosft/releases/download/open-lab-first-32-v1.0/sinoshop-open-lab-first-32.zip`（仓库入口：`https://sft.sinoshop.org`）
 
 ### 开源边界与使用声明（置顶高亮）
-1. 本次开放内容为**C 级教学脱敏代码**，全部使用归一化无量纲算例；项目 A 级核心控制策略、专属材料参数、原始海况真值严格隔离，不对外放出。
-2. 本套代码定位为**教学推演、逻辑验证工具，等同于工程草稿**，**不构成工程设计依据，不提供实体工程安全担保**，请勿直接将仿真结果用于真实海上工程落地。
-3. 所有外部提交的 PR，必须经过 `_audit_core_secrets.py` 自动化安全审计，只有审计通过（EXIT=0）才进入合并流程，防范机密逆向、恶意代码风险。
+
+1. 本批资源免费开放，适用仓库公布的 [许可与贡献规则](../LICENSE_NOTES.md)（CC BY 4.0）。
+2. 本套代码**用于教学、结果复现与逻辑验证。脚本通过仅表示所运行的断言在指定样例和条件下通过。真实工程的设计、选型和安全验收须另行开展专业验证。**
+3. 本次开放内容为**C 级教学脱敏代码**，全部使用归一化无量纲算例；项目核心控制策略、专属材料参数、原始海况真值严格隔离，不对外放出。
+4. 外部 PR 须经自动化检查和维护者审阅后方可合并；自动检查通过仅说明该次检查通过。
+5. 经采纳的贡献可公开署名，并记录提交版本、哈希和登记时间。贡献授权与成果使用按仓库公布的许可及贡献规则执行。
 
 ### 我们的愿景
-很多技术平台把验证工具设置成付费门槛，而我们相信求真的工程能力应当普惠。
-我们希望搭建一个开放包容的社区，让全球对海洋基建、数字孪生、AI 工程化感兴趣的伙伴，在这里练习、试错、交流、共同成长。
-以开源共建的方式，一起探索碳硅共生、人海和谐的海洋家园。
 
-👉 仓库入口：SinoSir/SINOSHOP-AI-Verification-Hub/open-lab
-👉 学堂官网：[https://open.sinoshop.org/academy/](https://open.sinoshop.org/academy/)
+很多技术平台把验证工具设置成付费门槛，而我们相信求真的工程能力应当普惠。「数字孪生」是我们长期的共建愿景；今天先交付一套能跑、能验、能复现的断言脚本。
+
+我们希望搭建一个开放包容的社区，让全球对海洋基建、仿真验证、AI 工程化感兴趣的伙伴，在这里练习、试错、交流、共同成长。
+
+👉 学堂官网：`https://ou.sinoshop.org/`（Open Lab 公告落点）
+👉 开放练习场仓库：`https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/tree/main/open-lab`
 
 ---
 
 ## English
 
-In the era of generative AI, many engineering outputs lack verifiable physics logic. We believe verification is just as essential as generation.
+**Learning to verify matters as much as learning to generate.**
 
-SINOSHOP AI Open Academy releases desensitized simulation assertion scripts as permanent free open-source teaching resources.
+Can a simulation result be reproduced by someone else with the same input? When a deviation appears, can you locate the specific check that caused it?
 
-> Note: 512 assertions is our long-term roadmap target. **32 assertion scripts and desensitized test cases are released in this initial launch.**
-> Developers, researchers and students can clone the repository, run `verify_submission.py` and `run_all.py` locally to reproduce basic hydrodynamic & structural tolerance checks.
+SINOSHOP AI Open Academy releases **32 engineering simulation assertions with desensitized cases in this first batch**, covering basic hydrodynamics and structural tolerance checks. **The long-term target is 512 assertions.** Run a single case locally, or check all of them with `run_all.py`.
 
-This sandbox is also a co-creation digital twin lab. Community feedback and improvements will continuously strengthen our digital twin framework. Valid contributions will receive timestamp hash certification and public credit via our UFIC system, and all rights remain with contributors.
+> Scope note: 32 released now, 512 as the long-term target. "512" is a roadmap goal; what is downloadable and runnable today is the first 32. Counting unit follows the repository's actual statistic: "assertions".
 
-**Disclaimer**:
-1. Only Class-C educational scripts and normalized non-dimensional cases are released. Core control logic and proprietary raw parameters remain protected.
-2. This tool is for academic & logical training only, NOT for real-world engineering design. No safety warranty is provided.
-3. All pull requests will be automatically audited via `_audit_core_secrets.py`. Only audit-passed submissions can be merged.
+**First time here? Run one case.** See the expected result, change one input, then read what the verification report says changed. Lesson One provides one passing example and one intentionally modified counterexample, so you can see which assertion passes, which fails, and how to read the report. If you find a deviation, open an Issue with the case version, environment, expected result, and actual result.
 
-We aim to build an inclusive open community, where engineers worldwide learn, iterate and co-create toward the vision of harmonious ocean habitat.
+### Lesson One · two direct entries
+
+- 【Run the first sample】→ Lesson guide (passing + counterexample + how to read the report): [open-lab/FIRST_LESSON.md](FIRST_LESSON.md), academy entry `https://ou.sinoshop.org/`
+- 【Download the first 32 assertions】→ SFT repository Release archive (32 assertions + cases + lesson): `https://github.com/SINOSHOP-OPEN/sinosft/releases/download/open-lab-first-32-v1.0/sinoshop-open-lab-first-32.zip` (repo entry: `https://sft.sinoshop.org`)
+
+### Boundary and usage statement (pinned)
+
+1. This batch is free to use under the repository's published [licence and contribution rules](../LICENSE_NOTES.md) (CC BY 4.0).
+2. This code is **for teaching, result reproduction and logic verification. A script passing means ONLY that the assertion passed for the specified case and conditions. Real engineering design, selection, and safety acceptance require separate professional validation.**
+3. Only Class-C teaching code is released, all normalized non-dimensional cases; core control logic, proprietary material parameters, and raw sea-state truth are isolated and withheld.
+4. External PRs must pass automated checks and maintainer review before merge; an automated check passing means only that that check passed.
+5. Accepted contributions may be publicly credited, with submitted version, hash, and registration time recorded. Contribution licensing and use follow the repository's published licence and contribution rules.
+
+### Our vision
+
+Many platforms put verification behind a paywall. We believe the ability to verify should be open to all. "Digital twin" is our long-term co-creation vision; today we deliver a set of assertions you can run, verify, and reproduce.
+
+We aim to build an inclusive open community where engineers worldwide interested in ocean infrastructure, simulation verification, and AI engineering can practice, iterate, and co-create.
+
+👉 Academy: `https://ou.sinoshop.org/` (Open Lab announcement landing point)
+👉 Open Lab repository: `https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/tree/main/open-lab`

@@ -1,0 +1,14 @@
+{
+  "values": [
+    0.1,
+    0.25,
+    1.4,
+    0.75,
+    0.9
+  ],
+  "lower": 0.0,
+  "upper": 1.0,
+  "case_id": "OPENLAB-E01-COUNTEREXAMPLE",
+  "open_class": "A",
+  "note": "Intentionally modified counterexample: index 2 raised from 0.5 to 1.4, outside the inclusive band [0.0, 1.0]. Use it with e01 to see a FAIL report that names the exact unmet condition."
+}
