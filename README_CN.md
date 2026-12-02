@@ -45,8 +45,10 @@ SINOSHOP 是面向极端海洋浮式基础设施的开源仿真核验沙盒。
 - 📓 工程师手记 #001｜为什么我们宁可报错，也绝不手写 PASS：[manuscripts/001/README.md](manuscripts/001/README.md)
 
 ## 开放练习场 — 免费数字孪生教材
-- 🧪 [open-lab/README_CN.md](open-lab/README_CN.md) — 首批 32 个可运行断言练习（512 项长期开放计划的起点）。Clone 后本地核验，欢迎提交优化 PR；通过审核的贡献获得 UFIC 时间戳存证与公开署名。
-- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — 《开放工程仿真断言｜面向全球工程师的数字孪生免费练兵场 / Open Engineering Simulation Assertions | A Free Digital Twin Sandbox for Global Engineers》中英双语对外公告。
+- 🧪 [open-lab/README_CN.md](open-lab/README_CN.md) — 首批开放 32 个可运行断言练习，长期建设目标 512 组。Clone 后本地核验，欢迎提交优化 PR；经采纳的贡献可公开署名，并记录提交版本、哈希和登记时间。
+- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — 《善乐生开放工程仿真验证沙盒｜首批 32 组可复现断言 / SINOSHOP Open Engineering Simulation Sandbox | First 32 Reproducible Assertions》中英双语对外公告。
+- ▶️ [open-lab/FIRST_LESSON.md](open-lab/FIRST_LESSON.md) — 首课：一个正例、一个反例，以及报告读法。
+- 📦 [下载首批 32 组断言](https://github.com/SINOSHOP-OPEN/sinosft/releases/download/open-lab-first-32-v1.0/sinoshop-open-lab-first-32.zip) — 含 32 断言、脱敏算例与首课的压缩包。落地页：`https://ou.sinoshop.org/`
 - ⚠️ **边界：仅用于教学演练与逻辑校验，不提供工程担保。请勿将结果直接用于真实工程设计。**
 
 ## 贡献流程

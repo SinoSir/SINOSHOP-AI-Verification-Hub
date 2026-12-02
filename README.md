@@ -37,8 +37,10 @@ This project supports research, competition demonstration and collaborative veri
 Current supported sandbox: **SV-001**
 
 ## Open Lab — free digital twin exercises
-- 🧪 [open-lab/README.md](open-lab/README.md) — 32 runnable assertion exercises (first batch of the 512-item open programme). Clone, run locally, submit an improvement PR; accepted work receives UFIC timestamp attestation and public credit.
-- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — "Open Engineering Simulation Assertions | A Free Digital Twin Sandbox for Global Engineers" / 开放工程仿真断言｜面向全球工程师的数字孪生免费练兵场 — bilingual public announcement.
+- 🧪 [open-lab/README.md](open-lab/README.md) — 32 runnable assertion exercises released now; 512 is the long-term target. Clone, run locally, submit an improvement PR; accepted work may be publicly credited with version, hash and registration time recorded.
+- 📣 [open-lab/ANNOUNCEMENT.md](open-lab/ANNOUNCEMENT.md) — "SINOSHOP Open Engineering Simulation Sandbox | First 32 Reproducible Assertions" / 善乐生开放工程仿真验证沙盒｜首批 32 组可复现断言 — bilingual public announcement.
+- ▶️ [open-lab/FIRST_LESSON.md](open-lab/FIRST_LESSON.md) — Lesson One: one passing case and one counterexample, with a guide to reading the report.
+- 📦 [Download the first 32 assertions](https://github.com/SINOSHOP-OPEN/sinosft/releases/download/open-lab-first-32-v1.0/sinoshop-open-lab-first-32.zip) — archive with 32 assertions, desensitized cases and the lesson. Landing page: `https://ou.sinoshop.org/`
 - ⚠️ **Boundary: teaching drills and logic verification only. No engineering warranty. Do not apply results to real-world design.**
 
 ## Links
